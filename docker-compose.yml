@@ -1,0 +1,16 @@
+services:
+  gphotos-albums-to-immich:
+    image: ghcr.io/loafwatch/gphotos-albums-to-immich:latest
+    # Or build it yourself from this folder instead of pulling the image:
+    # build: .
+    container_name: gphotos-albums-to-immich
+    restart: unless-stopped
+    ports:
+      - "8095:8080"
+    env_file: .env
+    # To reach Immich by container name instead of IP, join Immich's compose network:
+    # networks: [immich_default]
+
+# networks:
+#   immich_default:
+#     external: true
